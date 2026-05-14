@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KFC BOT FB02 - Automatizador SAP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark navbar-kfc">
+        <div class="container-fluid">
+            <div class="navbar-brand">
+                <span class="logo-icon">🍗</span>
+                <span class="brand-text">KFC BOT FB02</span>
+            </div>
+            <div class="navbar-info">
+                <small>Automatizador de Transacción FB02 en SAP</small>
+            </div>
+            <div class="sap-traffic" id="sapTraffic">
+                <span class="sap-dot unknown" id="sapDot"></span>
+                <span class="sap-text" id="sapTrafficText">SAP: Sin verificar</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenedor Principal -->
+    <div class="container-fluid main-container">
+        <div class="row">
+            <!-- Sidebar (Pasos) -->
+            <div class="col-lg-3 sidebar-section">
+                <div class="steps-card">
+                    <h6 class="steps-title">📋 PROCESO</h6>
+                    <div class="steps-list">
+                        <div class="step-item" id="step1">
+                            <div class="step-number">1</div>
+                            <div class="step-info">
+                                <h6>Sube tu Archivo</h6>
+                                <small>Excel o CSV</small>
+                            </div>
+                        </div>
+                        <div class="step-divider"></div>
+                        <div class="step-item" id="step2">
+                            <div class="step-number">2</div>
+                            <div class="step-info">
+                                <h6>Valida Formato</h6>
+                                <small>Verifica datos</small>
+                            </div>
+                        </div>
+                        <div class="step-divider"></div>
+                        <div class="step-item" id="step3">
+                            <div class="step-number">3</div>
+                            <div class="step-info">
+                                <h6>Ejecuta Bot</h6>
+                                <small>Procesa en SAP</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Box -->
+                <div class="info-box mt-4">
+                    <i class="fas fa-lightbulb"></i>
+                    <h6>Tip Importante</h6>
+                    <p>Asegúrate de tener SAP GUI abierto antes de ejecutar el bot. La sesión debe estar activa.</p>
+                </div>
+            </div>
+
+            <!-- Contenido Principal -->
+            <div class="col-lg-9 main-content">
+                <!-- Sección de Carga -->
+                <div class="section-card upload-section">
+                    <div class="section-header">
+                        <div class="header-title">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h4>Carga tu Archivo</h4>
+                        </div>
+                        <span class="section-badge">Paso 1/3</span>
+                    </div>
+
+                    <div class="upload-zone" id="uploadZone">
+                        <div class="upload-content">
+                            <div class="upload-icon">📁</div>
+                            <h5>Arrastra tu archivo aquí</h5>
+                            <p>o haz clic para seleccionar</p>
+                            <small class="upload-hint">Soporta: Excel (.xlsx, .xls) y CSV</small>
+                        </div>
+                    </div>
+
+                    <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="display: none;">
+
+                    <div id="fileInfo" class="file-info mt-4" style="display: none;">
+                        <div class="file-item">
+                            <i class="fas fa-file-excel"></i>
+                            <div class="file-details">
+                                <strong id="fileName"></strong>
+                                <small id="fileSize" class="text-muted"></small>
+                            </div>
+                            <span class="file-status">✓</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button class="btn btn-lg btn-validate w-100" id="btnValidar" disabled>
+                            <i class="fas fa-check-circle"></i> Validar Archivo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Validación Result -->
+                <div id="validationResult" style="display: none;" class="mt-4">
+                    <div id="validationAlert" class="alert-custom"></div>
+                </div>
+
+                <!-- Sección de Ejecución -->
+                <div class="section-card exec-section mt-4" id="execSection" style="display: none;">
+                    <div class="section-header">
+                        <div class="header-title">
+                            <i class="fas fa-rocket"></i>
+                            <h4>Ejecuta el Bot</h4>
+                        </div>
+                        <span class="section-badge">Paso 3/3</span>
+                    </div>
+
+                    <div class="exec-content">
+                        <div class="alert-info-box">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>Requisitos:</strong>
+                                <ul class="mb-0">
+                                    <li>SAP GUI debe estar abierto</li>
+                                    <li>Sesión activa en SAP</li>
+                                    <li>No mover el mouse durante la ejecución</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-3">
+                            <button class="btn btn-secondary" id="btnCheckSap" type="button">
+                                <i class="fas fa-link"></i> Verificar conexión SAP
+                            </button>
+                        </div>
+
+                        <div id="sapStatus" class="alert-custom info mt-3" style="display: none;"></div>
+
+                        <button class="btn btn-lg btn-execute w-100 mt-3" id="btnEjecutar" disabled>
+                            <i class="fas fa-play"></i> Procesar Documentos
+                        </button>
+
+                        <div id="executionSpinner" style="display: none;" class="execution-progress mt-4">
+                            <div class="spinner-animation"></div>
+                            <p class="progress-text" id="executionText">Procesando documentos en SAP...</p>
+                            <p class="progress-counter" id="executionCounter">Procesados 0 de 0</p>
+                            <div class="progress-bar-custom">
+                                <div class="progress-fill" id="executionProgressFill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección de Resultados -->
+                <div id="resultsCard" style="display: none;" class="section-card results-section mt-4">
+                    <div class="section-header">
+                        <div class="header-title">
+                            <i class="fas fa-chart-bar"></i>
+                            <h4>Resultados de Ejecución</h4>
+                        </div>
+                    </div>
+
+                    <!-- Resumen Estadístico -->
+                    <div class="stats-grid mt-4">
+                        <div class="stat-card success">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h6>Exitosos</h6>
+                                <h2 id="countSuccess">0</h2>
+                            </div>
+                        </div>
+
+                        <div class="stat-card error">
+                            <div class="stat-icon">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h6>Errores SAP</h6>
+                                <h2 id="countError">0</h2>
+                            </div>
+                        </div>
+
+                        <div class="stat-card warning">
+                            <div class="stat-icon">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h6>Omitidos</h6>
+                                <h2 id="countSkip">0</h2>
+                            </div>
+                        </div>
+
+                        <div class="stat-card total">
+                            <div class="stat-icon">
+                                <i class="fas fa-list"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h6>Total</h6>
+                                <h2 id="countTotal">0</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Progreso General -->
+                    <div class="progress-section mt-4">
+                        <div class="progress-header">
+                            <h6>Tasa de Éxito</h6>
+                            <span id="successRate">0%</span>
+                        </div>
+                        <div class="progress-bar-large">
+                            <div class="progress-fill-large" id="progressFill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tabs de Resultados -->
+                    <div class="results-tabs mt-4">
+                        <ul class="tab-nav">
+                            <li><a href="#tabProblemas" class="tab-link active" data-tab="problemas">
+                                <i class="fas fa-exclamation-triangle"></i> Problemas
+                            </a></li>
+                            <li><a href="#tabTodos" class="tab-link" data-tab="todos">
+                                <i class="fas fa-table"></i> Ver Todos
+                            </a></li>
+                        </ul>
+
+                        <!-- Tab Problemas -->
+                        <div id="tabProblemas" class="tab-pane active">
+                            <div id="erroresContainer" class="mt-3"></div>
+                        </div>
+
+                        <!-- Tab Todos -->
+                        <div id="tabTodos" class="tab-pane" style="display: none;">
+                            <div class="table-wrapper mt-3">
+                                <table class="results-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Documento</th>
+                                            <th>Sociedad</th>
+                                            <th>Ejercicio</th>
+                                            <th>Estado</th>
+                                            <th>Detalle</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbodyResultados"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Acciones Finales -->
+                    <div class="actions-footer mt-4">
+                        <button class="btn btn-secondary" id="btnReiniciar">
+                            <i class="fas fa-redo"></i> Procesar otro archivo
+                        </button>
+                        <button class="btn btn-export" id="btnExportar" style="display: none;">
+                            <i class="fas fa-download"></i> Descargar Reporte
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

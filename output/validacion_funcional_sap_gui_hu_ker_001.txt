@@ -1,0 +1,4 @@
+VALIDACION FUNCIONAL SAP GUI - HU-KER-001
+Fecha/Hora: 13/5/2026 14:29:50
+ERROR: No se pudo obtener una sesion SAP GUI por scripting.
+Verifica que SAP GUI Scripting este habilitado en cliente y servidor, y que exista una sesion activa en QS4.

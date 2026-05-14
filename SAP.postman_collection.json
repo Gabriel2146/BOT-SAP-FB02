@@ -1,0 +1,66 @@
+{
+  "info": {
+    "_postman_id": "f0d2b772-140e-44d3-92e8-8fe741d6abe4",
+    "name": "SAP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "22794104"
+  },
+  "item": [
+    {
+      "name": "Enviar a Balanza Prod",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "wWcejn3VA0RAZl",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "user_if_bala",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"ADDRESS\": \"172.22.12.10\",\r\n    \"WEIGHT\": 4.94\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://sazsappoprod.kfc.com.ec:50000/RESTAdapter/SAPIntegration/SendBalanzaMeasures",
+          "protocol": "http",
+          "host": [
+            "sazsappoprod",
+            "kfc",
+            "com",
+            "ec"
+          ],
+          "port": "50000",
+          "path": [
+            "RESTAdapter",
+            "SAPIntegration",
+            "SendBalanzaMeasures"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,3484 @@
+{
+  "info": {
+    "_postman_id": "d1e4c4c7-473d-42f1-9b43-346a6edd0bc0",
+    "name": "KFC SAP S/4 Integrations QA",
+    "description": "Colección generada desde Inventario Interfaces KFC Estatus.xlsx para pruebas QA post Kernel SAP S/4.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "SIR",
+      "item": [
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [CRITICO] CS_CL_GERENTE_CREAR_ACTIVO_FIJO - SI_OUTBOUND_CL_ACTIVO_FIJO",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/activosfijos",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 10\nInterfaz: CS_CL_GERENTE_CREAR_ACTIVO_FIJO\nService Interface: SI_OUTBOUND_CL_ACTIVO_FIJO\nTipo identificado: REST\nLado expuesto utilizado para prueba: receiver\nSistema origen: BS_SAPHANA_300\nSistema destino: BC_RECEIVER_CL_ACTIVO_FIJO\nEndpoint original inventario: http://sirintegrationchile.azurewebsites.net/api/activosfijos\nUso funcional: Envía activo fijo a SIR Chile\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [CRITICO] CS_CL_GERENTE_CUSTOMER - SI_OUTBOUND_CL_CUSTOMER",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/clientesax",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 11\nInterfaz: CS_CL_GERENTE_CUSTOMER\nService Interface: SI_OUTBOUND_CL_CUSTOMER\nTipo identificado: REST\nLado expuesto utilizado para prueba: receiver\nSistema origen: BS_SAPHANA_300\nSistema destino: BC_RECEIVER_CL_GERENTE_CUSTOMER\nEndpoint original inventario: http://sirintegrationchile.azurewebsites.net/api/clientesax\nUso funcional: Envía clientes a SIR Chile\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [CRITICO] CS_CL_GERENTE_VENDOR - SI_OUTBOUND_CL_GERENTE_VENDOR",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/proveedores",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 12\nInterfaz: CS_CL_GERENTE_VENDOR\nService Interface: SI_OUTBOUND_CL_GERENTE_VENDOR\nTipo identificado: REST\nLado expuesto utilizado para prueba: receiver\nSistema origen: BS_SAPHANA_300\nSistema destino: BC_RECEIVER_CL_GERENTE_VENDOR\nEndpoint original inventario: http://sirintegrationchile.azurewebsites.net/api/proveedores\nUso funcional: Envía proveedores a SIR Chile\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [CRITICO] CS_CREAR_MATERIAL - SI_OUTBOUND_CREAR_MATERIAL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/SAPIntegration/NewMaterial",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 15\nInterfaz: CS_CREAR_MATERIAL\nService Interface: SI_OUTBOUND_CREAR_MATERIAL\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_CREATE_MATERIAL\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /SAPIntegration/NewMaterial\nUso funcional: SIR crea material\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [CRITICO] CS_CREATE_PURCHASE_ORDER - SI_OUTBOUND_CREATE_PURCHASE_ORDER",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/SAPIntegration/CreatePurchaseOrder",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 16\nInterfaz: CS_CREATE_PURCHASE_ORDER\nService Interface: SI_OUTBOUND_CREATE_PURCHASE_ORDER\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_CREATE_PURCHASE_ORDER\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /SAPIntegration/CreatePurchaseOrder\nUso funcional: SIR crea ordenes de compra\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [CRITICO] CS_CREATE_PURCHASE_ORDER_ORDER_DEV - SI_OUTBOUND_CREATE_PURCHASE_ORDER",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/SAPIntegration/CreatePurchaseOrderDev",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 17\nInterfaz: CS_CREATE_PURCHASE_ORDER_ORDER_DEV\nService Interface: SI_OUTBOUND_CREATE_PURCHASE_ORDER\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_CREATE_PURCHASE_ORDER_DEV\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /SAPIntegration/CreatePurchaseOrderDev\nUso funcional: SIR crea ordenes de compra\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [CRITICO] CS_CREATE_SALE_ORDER - SI_OUTBOUND_CREATE_SALES_ORDER",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/SAPIntegration/CreateSaleOrder",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 18\nInterfaz: CS_CREATE_SALE_ORDER\nService Interface: SI_OUTBOUND_CREATE_SALES_ORDER\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_CREATE_SALES_ORDER\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /SAPIntegration/CreateSaleOrder\nUso funcional: SIR crea ordenes de venta\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [CRITICO] CS_EXP_PO - SI_OUTBOUND_EXP_PO",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/EC/Materiales/POExportacion",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 30\nInterfaz: CS_EXP_PO\nService Interface: SI_OUTBOUND_EXP_PO\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BS_SIR_PRD\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /EC/Materiales/POExportacion\nUso funcional: SIR crear ordenes de exportación, arriendos, etc…\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [CRITICO] CS_GERENTE_ACTIVO_FIJO - SI_OUTBOUND_ACTIVO_FIJO",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/GERENTE/UpdateFixedAssets",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 32\nInterfaz: CS_GERENTE_ACTIVO_FIJO\nService Interface: SI_OUTBOUND_ACTIVO_FIJO\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_ACTIVO_FIJO\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /GERENTE/UpdateFixedAssets\nUso funcional: SIR activo fijo SAP\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [CRITICO] CS_GERENTE_ASIENTOS_REST - SI_OUTBOUND_ASIENTO",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/SAPIntegration/NewJournal",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 33\nInterfaz: CS_GERENTE_ASIENTOS_REST\nService Interface: SI_OUTBOUND_ASIENTO\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_ASIENTOS_REST\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /SAPIntegration/NewJournal\nUso funcional: Crear asientos contables en SAP\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [CRITICO] CS_GERENTE_CREAR_ACTIVO_FIJO - SI_OUTBOUND_ACTIVO_FIJO",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/activosfijos?location={location}",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 34\nInterfaz: CS_GERENTE_CREAR_ACTIVO_FIJO\nService Interface: SI_OUTBOUND_ACTIVO_FIJO\nTipo identificado: REST\nLado expuesto utilizado para prueba: receiver\nSistema origen: BS_SAPHANA_300\nSistema destino: BC_RECEIVER_ACTIVO_FIJO\nEndpoint original inventario: http://10.1.192.122/api/activosfijos?location={location}\nUso funcional: Envía activo fijo a SIR\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nParámetros detectados en URL: location\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[CRITICO] CS_GERENTE_CUENTA_MAYOR - SI_OUTBOUND_CUENTA_MAYOR",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/GERENTE/QueryGeneralAccount",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 35\nInterfaz: CS_GERENTE_CUENTA_MAYOR\nService Interface: SI_OUTBOUND_CUENTA_MAYOR\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_CUENTA_MAYOR\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /GERENTE/QueryGeneralAccount\nUso funcional: SIR lee cuentas mayor SAP\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [CRITICO] CS_GERENTE_CUSTOMER - SI_OUTBOUND_CUSTOMER",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/clientesax?location={location}",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 36\nInterfaz: CS_GERENTE_CUSTOMER\nService Interface: SI_OUTBOUND_CUSTOMER\nTipo identificado: REST\nLado expuesto utilizado para prueba: receiver\nSistema origen: BS_SAPHANA_300\nSistema destino: BC_RECEIVER_GERENTE_CUSTOMER\nEndpoint original inventario: https://sirintegrationproduction.azurewebsites.net/api/clientesax?location={location}\nUso funcional: SAP envía clientes a SIR\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nParámetros detectados en URL: location\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[CRITICO] CS_GERENTE_MATERIAL - SI_OUTBOUND_GERENTE_MATERIAL",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/GERENTE/QueryMaterials",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 37\nInterfaz: CS_GERENTE_MATERIAL\nService Interface: SI_OUTBOUND_GERENTE_MATERIAL\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_MATERIAL\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /GERENTE/QueryMaterials\nUso funcional: SIR lee materiales SAP\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [CRITICO] CS_GERENTE_VENDOR - SI_OUTBOUND_GERENTE_VENDOR",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/proveedores",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 38\nInterfaz: CS_GERENTE_VENDOR\nService Interface: SI_OUTBOUND_GERENTE_VENDOR\nTipo identificado: REST\nLado expuesto utilizado para prueba: receiver\nSistema origen: BS_SAPHANA_300\nSistema destino: BC_RECEIVER_GERENTE_VENDOR\nEndpoint original inventario: http://apigerentesap.azurewebsites.net/api/proveedores\nUso funcional: SAP envía proveedores a SIR\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [CRITICO] CS_IMPORT_INVOICES_WITHHOLDINGS - SI_OUTBOUND_IMPORT_DOC",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/SAPIntegration/ImportPurchInvoicesWithholdings",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 40\nInterfaz: CS_IMPORT_INVOICES_WITHHOLDINGS\nService Interface: SI_OUTBOUND_IMPORT_DOC\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_IMPORT_INVCS_WTHHLDS\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /SAPIntegration/ImportPurchInvoicesWithholdings\nUso funcional: SIR inserta retenciones en SAP\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [CRITICO] CS_PM_CREAR_AVISO - SI_OUT_CREARAVISO",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/pm/crearaviso",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 48\nInterfaz: CS_PM_CREAR_AVISO\nService Interface: SI_OUT_CREARAVISO\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SIR\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /pm/crearaviso\nUso funcional: SIR crea aviso mantenimiento en SAP\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[CRITICO] CS_QUERY_BUSINESS_PARTNER - SI_OUTBOUND_BUSINESS_PARTNER",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/GERENTE/QueryBusinessPartners",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 50\nInterfaz: CS_QUERY_BUSINESS_PARTNER\nService Interface: SI_OUTBOUND_BUSINESS_PARTNER\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_BUSINESS_PARTNER\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /GERENTE/QueryBusinessPartners\nUso funcional: SIR lee interlocutores de SAP\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [CRITICO] CS_SEND_DELIVERY - SI_OUTBOUND_SEND_DELIVERY",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/guias-remision",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 53\nInterfaz: CS_SEND_DELIVERY\nService Interface: SI_OUTBOUND_SEND_DELIVERY\nTipo identificado: REST\nLado expuesto utilizado para prueba: receiver\nSistema origen: BS_SAPHANA_300\nSistema destino: BC_RECEIVER_SEND_DELIVERY\nEndpoint original inventario: http://apigerentesap-apigerentesap-dev.azurewebsites.net/api/guias-remision\nUso funcional: *Guías remisión* SIR\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [CRITICO] CS_SIR - SI_HANA_CO_ORDERS_OUTBOUND",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/EC/Controlling/Orders",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 55\nInterfaz: CS_SIR\nService Interface: SI_HANA_CO_ORDERS_OUTBOUND\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BS_SIR_PRD\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /EC/Controlling/Orders\nUso funcional: SIR envía ordenes de mantenimiento a SAP\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [CRITICO] CS_SIR - SI_OUTBOUND_MAT_STOCK_EXP",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "text/xml",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/pendiente-definir",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 56\nInterfaz: CS_SIR\nService Interface: SI_OUTBOUND_MAT_STOCK_EXP\nTipo identificado: PO\nLado expuesto utilizado para prueba: none\nSistema origen: BS_SIR_PRD\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: No informado\nUso funcional: *Consultar stock por productos* SIR\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: endpoint/URL\nLa URL ejecutable quedó pendiente porque el inventario no expone un endpoint HTTP utilizable."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [CRITICO] CS_SIR_ENVIO_ENTREGAS - SI_OUTBOUND_ENVIAR_ENTREGA",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/activosfijos?location={location}",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 57\nInterfaz: CS_SIR_ENVIO_ENTREGAS\nService Interface: SI_OUTBOUND_ENVIAR_ENTREGA\nTipo identificado: REST\nLado expuesto utilizado para prueba: receiver\nSistema origen: BS_SAPHANA_300\nSistema destino: BC_RECEIVER_ENVIO_ENTREGA\nEndpoint original inventario: http://10.1.192.122/api/activosfijos?location={location}\nUso funcional: ************\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nParámetros detectados en URL: location\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ODATA",
+      "item": []
+    },
+    {
+      "name": "Sistemas Internos",
+      "item": [
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_CARGAS_MASIVAS - SI_CARGASMASIVAS_In",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/cm/ctacontable",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 4\nInterfaz: CS_CARGAS_MASIVAS\nService Interface: SI_CARGASMASIVAS_In\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_CARGAS_MASIVAS\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /cm/ctacontable\nUso funcional: Cargas masiva SI\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_CARGAS_MASIVAS - SI_CM_CECO_CEBE_IN",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/cm/cecocebe",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 5\nInterfaz: CS_CARGAS_MASIVAS\nService Interface: SI_CM_CECO_CEBE_IN\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_CM_CECO_CEBE\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /cm/cecocebe\nUso funcional: Cargas masiva SI\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_CL_FACTURACION - SI_OUTBOUND_FACTURACION_DOCUMENTO",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/ca4xml",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 6\nInterfaz: CS_CL_FACTURACION\nService Interface: SI_OUTBOUND_FACTURACION_DOCUMENTO\nTipo identificado: REST\nLado expuesto utilizado para prueba: receiver\nSistema origen: BS_SAPHANA_300\nSistema destino: BS_SOVOS_CHILE\nEndpoint original inventario: http://192.168.148.17:5004/ca4xml\nUso funcional: SOVOS\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_CL_FACTURACION - SI_OUTBOUND_FACTURACION_RECHAZO",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "text/xml",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/pendiente-definir",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 7\nInterfaz: CS_CL_FACTURACION\nService Interface: SI_OUTBOUND_FACTURACION_RECHAZO\nTipo identificado: PO\nLado expuesto utilizado para prueba: receiver\nSistema origen: BS_SAPHANA_300\nSistema destino: BS_SOVOS_CHILE\nEndpoint original inventario: 192.168.148.17:5003/ca4xml\nUso funcional: SOVOS\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload\nLa URL ejecutable quedó pendiente porque el inventario no expone un endpoint HTTP utilizable.",
+            "body": {
+              "mode": "raw",
+              "raw": "<Envelope>\n  <!-- Payload no definido en el inventario -->\n</Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_CL_FACTURACION - SI_OUTBOUND_FACTURACION_EVENTO",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/CL/Facturacion/SendEvent",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 8\nInterfaz: CS_CL_FACTURACION\nService Interface: SI_OUTBOUND_FACTURACION_EVENTO\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BS_SOVOS_CHILE\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /CL/Facturacion/SendEvent\nUso funcional: SOVOS\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_CL_FACTURACION - SI_OUTBOUND_FACTURACION_RECEPCION_DOCUMENTO",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/CL/Facturacion/SendDocument",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 9\nInterfaz: CS_CL_FACTURACION\nService Interface: SI_OUTBOUND_FACTURACION_RECEPCION_DOCUMENTO\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BS_SOVOS_CHILE\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /CL/Facturacion/SendDocument\nUso funcional: SOVOS\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_COMPROBANTES - SI_OUTBOUND_EMISION_COMPROBANTE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/colombia.emisionComprobanteXmlOficina",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 13\nInterfaz: CS_COMPROBANTES\nService Interface: SI_OUTBOUND_EMISION_COMPROBANTE\nTipo identificado: REST\nLado expuesto utilizado para prueba: receiver\nSistema origen: BS_SAPHANA_300\nSistema destino: BC_RECEIVER_COMPROBANTES\nEndpoint original inventario: https://cloud.seedbilling.co:8575/api/colombia.emisionComprobanteXmlOficina\nUso funcional: EstrategIT Colombia\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_COMPROBANTES - SI_OUTBOUND_RESPUESTA_COMPROBANTE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/colombia.respuestaComprobanteXmlOficina?CUFE={CUFE}&SUSCRIPTOR={SUSCRIPTOR}&TOKEN={TOKEN}&PREFIJO={PREFIJO}&SECUENCIA={SECUENCIA}&TIPO_DOCUMENTO={TIPO_DOCUMENTO}&NIT={NIT}",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 14\nInterfaz: CS_COMPROBANTES\nService Interface: SI_OUTBOUND_RESPUESTA_COMPROBANTE\nTipo identificado: REST\nLado expuesto utilizado para prueba: receiver\nSistema origen: BS_SAPHANA_300\nSistema destino: BC_RECEIVER_COMPROBANTES\nEndpoint original inventario: https://cloud.seedbilling.co:8575/api/colombia.respuestaComprobanteXmlOficina?CUFE={CUFE}&SUSCRIPTOR={SUSCRIPTOR}&TOKEN={TOKEN}&PREFIJO={PREFIJO}&SECUENCIA={SECUENCIA}&TIPO_DOCUMENTO={TIPO_DOCUMENTO}&NIT={NIT}\nUso funcional: EstrategIT Colombia\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nParámetros detectados en URL: CUFE, NIT, PREFIJO, SECUENCIA, SUSCRIPTOR, TIPO_DOCUMENTO, TOKEN\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[ALTO] CS_ECUAPORK - SI_OUTBOUND_LIST_MAT",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/EC/Logistica/ListaMateriales",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 19\nInterfaz: CS_ECUAPORK\nService Interface: SI_OUTBOUND_LIST_MAT\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BS_ECUAPORK_QAS\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /EC/Logistica/ListaMateriales\nUso funcional: Lista materiales SAP en Ecuapork\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_ECUAPORK - SI_OUTBOUND_MOVIMIENTOS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/EC/Logistica/Movimientos",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 20\nInterfaz: CS_ECUAPORK\nService Interface: SI_OUTBOUND_MOVIMIENTOS\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BS_ECUAPORK_QAS\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /EC/Logistica/Movimientos\nUso funcional: Crea movimientos materiales en SAP - Ecuapork\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[ALTO] CS_ECUAPORK - SI_OUTBOUND_PO_INFO",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/EC/Logistica/POInfo",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 21\nInterfaz: CS_ECUAPORK\nService Interface: SI_OUTBOUND_PO_INFO\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BS_ECUAPORK_QAS\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /EC/Logistica/POInfo\nUso funcional: Lista compras SAP en Ecuapork\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_EMBUTSER_MOBILE_VENDOR - SI_OUTBOUND_DIRECC_CLIENTES",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/EmbuserMobileVendor/DireccionClientes",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 22\nInterfaz: CS_EMBUTSER_MOBILE_VENDOR\nService Interface: SI_OUTBOUND_DIRECC_CLIENTES\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_EMBUTSER_MV_DIRECC_CLIENTES\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /EmbuserMobileVendor/DireccionClientes\nUso funcional: Mobile Vendor\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_EMBUTSER_MOBILE_VENDOR - SI_OUTBOUND_INVENTARIOS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/EmbuserMobileVendor/Inventarios",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 23\nInterfaz: CS_EMBUTSER_MOBILE_VENDOR\nService Interface: SI_OUTBOUND_INVENTARIOS\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_EMBUTSER_MV_INVENTARIOS\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /EmbuserMobileVendor/Inventarios\nUso funcional: Mobile Vendor\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[ALTO] CS_EMBUTSER_MOBILE_VENDOR - SI_OUTBOUND_LISTADO_CLIENTES",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/EmbuserMobileVendor/ListadoClientes",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 24\nInterfaz: CS_EMBUTSER_MOBILE_VENDOR\nService Interface: SI_OUTBOUND_LISTADO_CLIENTES\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_EMBUTSER_MV_LISTADO_CLIENTES\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /EmbuserMobileVendor/ListadoClientes\nUso funcional: Mobile Vendor\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[ALTO] CS_EMBUTSER_MOBILE_VENDOR - SI_OUTBOUND_LISTADO_FACTURAS_VENTA",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/EmbuserMobileVendor/ListadoFacturasVenta",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 25\nInterfaz: CS_EMBUTSER_MOBILE_VENDOR\nService Interface: SI_OUTBOUND_LISTADO_FACTURAS_VENTA\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_EMBUTSER_MV_LISTADO_FACTURAS_VENTA\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /EmbuserMobileVendor/ListadoFacturasVenta\nUso funcional: Mobile Vendor\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[ALTO] CS_EMBUTSER_MOBILE_VENDOR - SI_OUTBOUND_LISTADO_MATERIALES",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/EmbuserMobileVendor/ListadoMateriales",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 26\nInterfaz: CS_EMBUTSER_MOBILE_VENDOR\nService Interface: SI_OUTBOUND_LISTADO_MATERIALES\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_EMBUTSER_MV_LISTADO_MATERIALES\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /EmbuserMobileVendor/ListadoMateriales\nUso funcional: Mobile Vendor\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[ALTO] CS_EMBUTSER_MOBILE_VENDOR - SI_OUTBOUND_LISTADO_TEXTOS",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/EmbuserMobileVendor/ListadoTextos",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 27\nInterfaz: CS_EMBUTSER_MOBILE_VENDOR\nService Interface: SI_OUTBOUND_LISTADO_TEXTOS\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_EMBUTSER_MV_LISTADO_TEXTOS\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /EmbuserMobileVendor/ListadoTextos\nUso funcional: Mobile Vendor\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_EMBUTSER_MOBILE_VENDOR - SI_OUTBOUND_PEDIDO_VENTA",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/EmbuserMobileVendor/PedidosVenta",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 28\nInterfaz: CS_EMBUTSER_MOBILE_VENDOR\nService Interface: SI_OUTBOUND_PEDIDO_VENTA\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_EMBUTSER_MV_PEDIDOS_VENTA\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /EmbuserMobileVendor/PedidosVenta\nUso funcional: Mobile Vendor\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_EMBUTSER_MOBILE_VENDOR - SI_OUTBOUND_POLITICAS_CLIENTES",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/EmbuserMobileVendor/PoliticasClientes",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 29\nInterfaz: CS_EMBUTSER_MOBILE_VENDOR\nService Interface: SI_OUTBOUND_POLITICAS_CLIENTES\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_EMBUTSER_MV_POLITICAS_CLIENTES\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /EmbuserMobileVendor/PoliticasClientes\nUso funcional: Mobile Vendor\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_FACTURACION_ELECTRONICA_V2 - SI_OUTBOUND_FACTURACION",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/seed-facturacion-electronica/ingresarComprobante",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 31\nInterfaz: CS_FACTURACION_ELECTRONICA_V2\nService Interface: SI_OUTBOUND_FACTURACION\nTipo identificado: REST\nLado expuesto utilizado para prueba: receiver\nSistema origen: BS_SAPHANA_300\nSistema destino: BC_RECEIVER_CORLASOSA_FACTURACION_V2\nEndpoint original inventario: https://cloud.seedbilling.ec:8578/seed-facturacion-electronica/ingresarComprobante\nUso funcional: EstrategIT Ecuador\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_IMPORT_CUSTOMER_WITHHOLDINGS - SI_OUTBOUND_IMPORT_DOC",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/SAPIntegration/ImportCustomerWithholdings",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 39\nInterfaz: CS_IMPORT_CUSTOMER_WITHHOLDINGS\nService Interface: SI_OUTBOUND_IMPORT_DOC\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_IMPORT_CUST_WTHHLDS\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /SAPIntegration/ImportCustomerWithholdings\nUso funcional: Fiona inserta clientes en SAP\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[ALTO] CS_LIST_ISSUED_INVOICES - SI_OUTBOUND_LIST_SALES_INVOICES",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/SAPIntegration/SalesInvoicesList",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 41\nInterfaz: CS_LIST_ISSUED_INVOICES\nService Interface: SI_OUTBOUND_LIST_SALES_INVOICES\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_LIST_SALES_INVOICES\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /SAPIntegration/SalesInvoicesList\nUso funcional: B2B Y SI\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[ALTO] CS_LIST_PURCHASE_ORDERS - SI_OUTBOUND_LIST_PURCHASE_ORDERS",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/SAPIntegration/PurchaseOrdersList",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 42\nInterfaz: CS_LIST_PURCHASE_ORDERS\nService Interface: SI_OUTBOUND_LIST_PURCHASE_ORDERS\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_LIST_PURCHASE_ORDERS\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /SAPIntegration/PurchaseOrdersList\nUso funcional: B2B Y SI\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[ALTO] CS_LIST_FACTURAS_PAGOS - SI_OUTBOUND_LIST_INVOICES_PAYMENTS",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/SAPIntegration/InvoicesPaymentsList",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 43\nInterfaz: CS_LIST_FACTURAS_PAGOS\nService Interface: SI_OUTBOUND_LIST_INVOICES_PAYMENTS\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_LIST_INVOICES_PAYMENTS\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /SAPIntegration/InvoicesPaymentsList\nUso funcional: B2B\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_PETGOURMET - SI_OUTBOUND_PERGOURMET_SALES_DEV",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/EC/PedidosVenta/EnviarDevolucion",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 44\nInterfaz: CS_PETGOURMET\nService Interface: SI_OUTBOUND_PERGOURMET_SALES_DEV\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BS_PETGOURMET_ECU_QAS\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /EC/PedidosVenta/EnviarDevolucion\nUso funcional: Pure Nature\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_PETGOURMET - SI_OUTBOUND_PETGOURMET_PAYMENT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/EC/PedidosVenta/Pago",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 45\nInterfaz: CS_PETGOURMET\nService Interface: SI_OUTBOUND_PETGOURMET_PAYMENT\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BS_PETGOURMET_ECU_QAS\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /EC/PedidosVenta/Pago\nUso funcional: Pure Nature\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[ALTO] CS_PETGOURMET - SI_OUTBOUND_PETGOURMET_SALES_DOCUMENT_FLOW",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/EC/PedidosVenta/FlujoDocumento",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 46\nInterfaz: CS_PETGOURMET\nService Interface: SI_OUTBOUND_PETGOURMET_SALES_DOCUMENT_FLOW\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BS_PETGOURMET_ECU_QAS\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /EC/PedidosVenta/FlujoDocumento\nUso funcional: Pure Nature\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_PETGOURMET - SI_OUTBOUND_PETGOURMET_SALES_ORDER",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/EC/PedidosVenta/EnviarPedido",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 47\nInterfaz: CS_PETGOURMET\nService Interface: SI_OUTBOUND_PETGOURMET_SALES_ORDER\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BS_PETGOURMET_ECU_QAS\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /EC/PedidosVenta/EnviarPedido\nUso funcional: Pure Nature\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[ALTO] CS_PRY_PEP_LIST - SI_OUTBOUND_PRY_PEP_LIST",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/SAPIntegration/ProjectsPEPElementsList",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 49\nInterfaz: CS_PRY_PEP_LIST\nService Interface: SI_OUTBOUND_PRY_PEP_LIST\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_PRY_PEP_LIST\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /SAPIntegration/ProjectsPEPElementsList\nUso funcional: SI lee elementos PEP en SAP\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_RECEPCION_AUTORIZACION - SI_OUTBOUND_RECEPCION_AUTORIZACION",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/SAPIntegration/DocumentsAutorization",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 51\nInterfaz: CS_RECEPCION_AUTORIZACION\nService Interface: SI_OUTBOUND_RECEPCION_AUTORIZACION\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_AUTORIZACION_DOCUMENTO\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /SAPIntegration/DocumentsAutorization\nUso funcional: EstrategiIT lee facturas de SAP\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "⚠️ INCOMPLETO - REVISAR - [ALTO] CS_SEND_POSTED_DOCS - SI_OUTBOUND_SEND_POSTED_DOCS",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/seed-comprobantes-recepcion-ws-co/rest/actualizarComprobante",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 54\nInterfaz: CS_SEND_POSTED_DOCS\nService Interface: SI_OUTBOUND_SEND_POSTED_DOCS\nTipo identificado: REST\nLado expuesto utilizado para prueba: receiver\nSistema origen: BS_SAPHANA_300\nSistema destino: BC_RECEIVER_SEND_POSTED_DOCS\nEndpoint original inventario: http://cloud.seedbilling.ec:8071/seed-comprobantes-recepcion-ws-co/rest/actualizarComprobante\nUso funcional: EstrategIT\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nDatos faltantes o pendientes: payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Plantas / Balanzas",
+      "item": [
+        {
+          "name": "[CRITICO] CS_BALANZA_GET_MEASURES - SI_OUTBOUND_BALANZA_MEASURES",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/balanza",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 2\nInterfaz: CS_BALANZA_GET_MEASURES\nService Interface: SI_OUTBOUND_BALANZA_MEASURES\nTipo identificado: REST\nLado expuesto utilizado para prueba: receiver\nSistema origen: BS_SAPHANA_300\nSistema destino: BC_RECEIVER_REQUEST_MEASURES\nEndpoint original inventario: http://{BalanzaAddress}/balanza\nUso funcional: SAP S4 trae un valor de la balanza\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente.\nParámetros detectados en URL: BalanzaAddress"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[CRITICO] CS_BALANZA_RECEIVE_MEASURES - SI_OUTBOUND_BALANZA_MEASURES",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/SAPIntegration/ReceiveBalanzaMeasures",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 3\nInterfaz: CS_BALANZA_RECEIVE_MEASURES\nService Interface: SI_OUTBOUND_BALANZA_MEASURES\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_RECEIVE_MEASURES\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /SAPIntegration/ReceiveBalanzaMeasures\nUso funcional: Balanza envía peso a SAP S4\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[CRITICO] CS_RECEPCION_BALANZA - SI_OUTBOUND_BALANZA_MEASURES",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Client",
+                "value": "{{client}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Company-Code",
+                "value": "{{company_code}}",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{base_url}}/SAPIntegration/SendBalanzaMeasures",
+            "description": "Contexto QA: validación de integraciones tras actualización de Kernel SAP S/4.\nFila inventario: 52\nInterfaz: CS_RECEPCION_BALANZA\nService Interface: SI_OUTBOUND_BALANZA_MEASURES\nTipo identificado: REST\nLado expuesto utilizado para prueba: sender\nSistema origen: BC_SENDER_RECEPCION_BALANZA\nSistema destino: BS_SAPHANA_300\nEndpoint original inventario: /SAPIntegration/SendBalanzaMeasures\nUso funcional: Balanza envía peso a SAP S4\nObjetivo QA: disponibilidad, integridad de datos, respuestas correctas y manejo de errores.\nMetodo HTTP inferido por heurística, porque el Excel no lo informa explícitamente."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response time < 2000ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Response has body\", () => pm.response.to.have.body());",
+                  "pm.test(\"Handle error codes\", () => pm.expect(pm.response.code).to.be.oneOf([200,201,400,500]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.variables.set('qa_scope', 'post-kernel-s4');"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://replace-me.example.com",
+      "type": "string"
+    },
+    {
+      "key": "auth_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "client",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "company_code",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
